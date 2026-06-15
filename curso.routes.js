@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const curso_controller_1 = require("../controllers/curso.controller");
+const router = (0, express_1.Router)();
+router.get('/', curso_controller_1.CursoController.getTree);
+router.post('/', curso_controller_1.CursoController.insert);
+router.get('/traverse', curso_controller_1.CursoController.getTraverse);
+router.get('/:codigo', curso_controller_1.CursoController.getByCodigo);
+router.delete('/:codigo', curso_controller_1.CursoController.delete);
+exports.default = router;

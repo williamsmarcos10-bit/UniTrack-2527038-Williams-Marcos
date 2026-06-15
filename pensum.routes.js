@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const pensum_controller_1 = require("../controllers/pensum.controller");
+const router = (0, express_1.Router)();
+router.get('/', pensum_controller_1.PensumController.getGraph);
+router.post('/vertex', pensum_controller_1.PensumController.addVertex);
+router.delete('/vertex/:id', pensum_controller_1.PensumController.removeVertex);
+router.post('/edge', pensum_controller_1.PensumController.addEdge);
+router.delete('/edge', pensum_controller_1.PensumController.removeEdge);
+router.get('/bfs/:id', pensum_controller_1.PensumController.bfs);
+router.get('/dfs/:id', pensum_controller_1.PensumController.dfs);
+router.get('/cycles', pensum_controller_1.PensumController.detectCycles);
+router.get('/topological', pensum_controller_1.PensumController.topologicalSort);
+router.get('/path', pensum_controller_1.PensumController.shortestPath);
+router.get('/:id/prerequisites', pensum_controller_1.PensumController.getPrerequisites);
+exports.default = router;

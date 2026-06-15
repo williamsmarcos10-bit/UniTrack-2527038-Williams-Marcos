@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const catedratico_controller_1 = require("../controllers/catedratico.controller");
+const router = (0, express_1.Router)();
+router.get('/', catedratico_controller_1.CatedraticoController.getTable);
+router.post('/', catedratico_controller_1.CatedraticoController.insert);
+router.post('/configure', catedratico_controller_1.CatedraticoController.configure);
+router.get('/:codigo', catedratico_controller_1.CatedraticoController.getByCodigo);
+router.delete('/:codigo', catedratico_controller_1.CatedraticoController.delete);
+exports.default = router;

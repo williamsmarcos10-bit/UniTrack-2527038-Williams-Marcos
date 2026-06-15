@@ -1,0 +1,4 @@
+{
+  "hashFunction": "multiplication",
+  "collisionResolution": "linear_probing"
+}

@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const estudiante_controller_1 = require("../controllers/estudiante.controller");
+const router = (0, express_1.Router)();
+router.get('/', estudiante_controller_1.EstudianteController.getAll);
+router.post('/', estudiante_controller_1.EstudianteController.insert);
+router.post('/reverse', estudiante_controller_1.EstudianteController.reverse);
+router.get('/:carnet', estudiante_controller_1.EstudianteController.getByCarnet);
+router.put('/:carnet', estudiante_controller_1.EstudianteController.update);
+router.delete('/:carnet', estudiante_controller_1.EstudianteController.delete);
+router.get('/:carnet/historial', estudiante_controller_1.EstudianteController.getHistorial);
+router.post('/:carnet/historial', estudiante_controller_1.EstudianteController.addInscripcion);
+router.get('/:carnet/historial/sort', estudiante_controller_1.EstudianteController.sortHistorial);
+router.delete('/:carnet/historial/:curso', estudiante_controller_1.EstudianteController.removeInscripcion);
+exports.default = router;
